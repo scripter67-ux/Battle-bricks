@@ -1,0 +1,204 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "The battlee bricks Script",
+   LoadingTitle = "Loading Script...",
+   LoadingSubtitle = "by battle bricks fan/hacker",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "DeltaScript", -- Create a custom folder for your hub/game
+      FileName = "HubConfig"
+   },
+   KeySystem = true, -- Set this to true to use the key system
+   KeySettings = {
+      Title = "Key System",
+      Subtitle = "Enter the correct key to proceed",
+      Note = "Key is discontinued for now its 123", -- You can change this note
+      FileName = "Key", -- The script will save the key in this file
+      SaveKey = true, -- The user won't have to re-enter the key next time
+      GrabKeyFromSite = false, -- If you want to use a raw pastebin link for the key, set to true
+      Key = {"123"} -- This is the actual key
+   }
+})
+
+-- Once the key is entered correctly, the rest of the script loads:
+local MainTab = Window:CreateTab("Cutscenes", 4483362458) -- Title, Image ID
+local Section = MainTab:CreateSection("Player cutscenes")
+
+Rayfield:Notify({
+   Title = "Success!",
+   Content = "Script loaded successfully. Beta still haxxking",
+   Duration = 5,
+   Image = 4483362458,
+})
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local CutscenesFolder = ReplicatedStorage:WaitForChild("Cutscenes")
+
+-- FUNCTION TO PLAY A CUTSCENE GUI
+local function playCutscene(guiName)
+    local existing = playerGui:FindFirstChild(guiName)
+    if existing then
+        existing.Enabled = true
+        return
+    end
+
+    local gui = CutscenesFolder:FindFirstChild(guiName)
+    if not gui then
+        warn(guiName .. " not found in Cutscenes folder")
+        return
+    end
+
+    local clone = gui:Clone()
+    clone.Enabled = true
+    clone.DisplayOrder = 999
+    clone.Parent = playerGui
+end
+
+-- NEW INTRO BUTTON
+MainTab:CreateButton({
+    Name = "Chronos intro new",
+    Callback = function()
+        playCutscene("ChronosIntro")
+
+        Rayfield:Notify({
+            Title = "Cutscene Started",
+            Content = "Chronos Intro (New) is now playing.",
+            Duration = 4,
+            Image = 4483362458 -- optional icon
+        })
+    end,
+})
+
+-- OLD INTRO BUTTON
+MainTab:CreateButton({
+    Name = "Chronos intro old",
+    Callback = function()
+        playCutscene("ChronosIntroOld")
+
+        Rayfield:Notify({
+            Title = "Failed",
+            Content = "Chronos Intro (Old) Is not working anymore for some reason.",
+            Duration = 4,
+            Image = 4483362458
+        })
+    end,
+})
+MainTab:CreateButton({
+    Name = "Raigquit cutscene (Anticheat use on alt right now does nothing I think but be careful)",
+    Callback = function()
+        local guiName = "RaigQuit"
+
+        local existing = playerGui:FindFirstChild(guiName)
+        if existing then
+            existing.Enabled = true
+        else
+            local raigquitGui = CutscenesFolder:FindFirstChild(guiName)
+            if not raigquitGui then
+                warn("Raigquit not found in Cutscenes folder")
+                return
+            end
+
+            local clone = raigquitGui:Clone()
+            clone.Enabled = true
+            clone.DisplayOrder = 999
+            clone.Parent = playerGui
+        end
+
+        Rayfield:Notify({
+            Title = "Anticheat cutscene Started",
+            Content = "Raigquit cutscene is now playing, will be forced stop after 30 sec",
+            Duration = 2
+        })
+
+        -- Remove after 10 seconds
+        task.delay(30, function()
+            local raigquit = playerGui:FindFirstChild(guiName)
+            if raigquit then
+                raigquit:Destroy()
+
+                Rayfield:Notify({
+                    Title = "Cutscene forced stop",
+                    Content = "Hope you used on alt rip if you didn't",
+                    Duration = 4
+                })
+            end
+        end)
+    end,
+}) 
+-- CONFIGURABLE PARAMETERS
+local ButtonName = "Eye of rah (Tps you to eye of rah obby)"      -- name that appears in Rayfield
+local CutsceneName = "EyeOfRah"        -- name of the ScreenGui in ReplicatedStorage.Cutscenes
+local NotifyText = "Using alt is the best option but this isnt anticheat but it is ominous"  -- text to show when button is clicked
+
+-- CREATE THE BUTTON
+MainTab:CreateButton({
+    Name = ButtonName,
+    Callback = function()
+        -- Check if cutscene already exists in PlayerGui
+        local existing = playerGui:FindFirstChild(CutsceneName)
+        if existing then
+            existing.Enabled = true
+        else
+            -- Grab cutscene from ReplicatedStorage
+            local gui = CutscenesFolder:FindFirstChild(CutsceneName)
+            if not gui then
+                warn(CutsceneName .. " not found in Cutscenes folder")
+                return
+            end
+
+            -- Clone & parent to PlayerGui
+            local clone = gui:Clone()
+            clone.Enabled = true
+            clone.DisplayOrder = 999
+            clone.Parent = playerGui
+        end
+
+        -- Notification
+        Rayfield:Notify({
+            Title = "started are getting tp by the cutscene",
+            Content = NotifyText,
+            Duration = 4
+        })
+    end,
+})
+-- CONFIGURABLE PARAMETERS
+local ButtonName = "Template (work in progress)"      -- name that appears in Rayfield
+local CutsceneName = "name"        -- name of the ScreenGui in ReplicatedStorage.Cutscenes
+local NotifyText = "Text"  -- text to show when button is clicked
+
+-- CREATE THE BUTTON
+MainTab:CreateButton({
+    Name = ButtonName,
+    Callback = function()
+        -- Check if cutscene already exists in PlayerGui
+        local existing = playerGui:FindFirstChild(CutsceneName)
+        if existing then
+            existing.Enabled = true
+        else
+            -- Grab cutscene from ReplicatedStorage
+            local gui = CutscenesFolder:FindFirstChild(CutsceneName)
+            if not gui then
+                warn(CutsceneName .. " not found in Cutscenes folder")
+                return
+            end
+
+            -- Clone & parent to PlayerGui
+            local clone = gui:Clone()
+            clone.Enabled = true
+            clone.DisplayOrder = 999
+            clone.Parent = playerGui
+        end
+
+        -- Notification
+        Rayfield:Notify({
+            Title = "Work in progress",
+            Content = NotifyText,
+            Duration = 4
+        })
+    end,
+})
